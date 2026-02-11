@@ -5,21 +5,38 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<h1>💖 Valentine Quiz 💖</h1>
+<div class="hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+</div>
 
-<form action="/result" method="post">
-    <div th:each="q, qStat : ${questions}">
-        <p><b th:text="${q.question}"></b></p>
+<div class="container">
+    <h1>💖 Valentine Quiz 💖</h1>
+    <p class="subtitle">Answer these questions to unlock my heart's message for you</p>
 
-        <div th:each="opt, i : ${q.options}">
-            <input type="radio" th:name="'answers[' + ${qStat.index} + ']'" th:value="${i.index}" required>
-            <span th:text="${opt}"></span><br>
+    <form action="/result" method="post">
+        <div th:each="q, qStat : ${questions}" class="question-card">
+            <div class="question-number">Question <span th:text="${qStat.index + 1}"></span></div>
+            <p class="question-text" th:text="${q.question}"></p>
+
+            <div class="options">
+                <label th:each="opt, i : ${q.options}" class="option-label">
+                    <input type="radio" th:name="'answers[' + ${qStat.index} + ']'" th:value="${i.index}" required>
+                    <span class="option-text" th:text="${opt}"></span>
+                    <span class="checkmark">✓</span>
+                </label>
+            </div>
         </div>
-        <hr>
-    </div>
 
-    <button type="submit">Submit 💌</button>
-</form>
+        <button type="submit" class="submit-btn">
+            <span>Submit My Answers</span>
+            <span class="btn-icon">💌</span>
+        </button>
+    </form>
+</div>
 
 </body>
 </html>

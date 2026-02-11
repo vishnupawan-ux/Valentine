@@ -5,18 +5,43 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-
-<h1>💘 Your Score 💘</h1>
-<h2 th:text="${score} + ' / ' + ${total}"></h2>
-
-<div th:each="wish : ${wishes}">
-    <p class="wish" th:text="${wish}"></p>
+<div class="hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
 </div>
 
-<h2 class="final">
-    Happy Valentine’s Day ❤️<br>
-    You mean the world to me 🌍
-</h2>
+<div class="container">
+    <h1>💘 Your Results 💘</h1>
+    
+    <div class="score-card">
+        <div class="score-label">Your Score</div>
+        <div class="score-value">
+            <span th:text="${score}"></span> / <span th:text="${total}"></span>
+        </div>
+        <div class="score-emoji">🎉</div>
+    </div>
+
+    <div class="wishes-container">
+        <div th:each="wish : ${wishes}" class="wish-card">
+            <span class="wish-icon">❤️</span>
+            <p th:text="${wish}"></p>
+        </div>
+    </div>
+
+    <div class="final-message">
+        <h2>Happy Valentine's Day ❤️</h2>
+        <p>You mean the world to me 🌍</p>
+        <div class="love-meter">
+            <div class="love-fill"></div>
+        </div>
+        <p class="love-text">Love Level: 100%</p>
+    </div>
+
+    <a href="/" class="retry-btn">Take Quiz Again 🔁</a>
+</div>
 
 </body>
 </html>
