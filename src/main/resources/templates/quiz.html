@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Valentine Quiz ❤️</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1>💖 Valentine Quiz 💖</h1>
+
+<form action="/result" method="post">
+    <div th:each="q, qStat : ${questions}">
+        <p><b th:text="${q.question}"></b></p>
+
+        <div th:each="opt, i : ${q.options}">
+            <input type="radio" th:name="'answers[' + ${qStat.index} + ']'" th:value="${i.index}" required>
+            <span th:text="${opt}"></span><br>
+        </div>
+        <hr>
+    </div>
+
+    <button type="submit">Submit 💌</button>
+</form>
+
+</body>
+</html>

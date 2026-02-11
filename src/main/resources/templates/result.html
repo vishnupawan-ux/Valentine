@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Valentine Result ❤️</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>💘 Your Score 💘</h1>
+<h2 th:text="${score} + ' / ' + ${total}"></h2>
+
+<div th:each="wish : ${wishes}">
+    <p class="wish" th:text="${wish}"></p>
+</div>
+
+<h2 class="final">
+    Happy Valentine’s Day ❤️<br>
+    You mean the world to me 🌍
+</h2>
+
+</body>
+</html>

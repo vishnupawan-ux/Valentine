@@ -1,0 +1,10 @@
+💖 Valentine Quiz - How to Run 💖
+
+For Your Girlfriend:
+1. Make sure Java is installed on your computer
+2. Double-click the demo-0.0.1-SNAPSHOT.jar file
+   OR open terminal and run: java -jar demo-0.0.1-SNAPSHOT.jar
+3. Open your browser and go to: http://localhost:8080
+4. Enjoy the quiz! ❤️
+
+To stop: Close the terminal window or press Ctrl+C
